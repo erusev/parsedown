@@ -31,7 +31,14 @@ Or download the [latest release] and include `Parsedown.php`
 
 ## Example
 
+With Composer, save this example next to `composer.json`. If you downloaded
+`Parsedown.php` directly, require that file instead of `vendor/autoload.php`.
+
 ```php
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
 $Parsedown = new Parsedown();
 
 echo $Parsedown->text('Hello _Parsedown_!'); # prints: <p>Hello <em>Parsedown</em>!</p>
