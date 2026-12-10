@@ -955,7 +955,17 @@ class Parsedown
         $header = $Block['element']['handler']['argument'];
 
         $header = trim($header);
-        $header = trim($header, '|');
+
+        // Only the outer pipes delimit the table; any additional pipes delimit cells.
+        if (substr($header, 0, 1) === '|')
+        {
+            $header = substr($header, 1);
+        }
+
+        if (substr($header, -1) === '|')
+        {
+            $header = substr($header, 0, -1);
+        }
 
         $headerCells = explode('|', $header);
 
