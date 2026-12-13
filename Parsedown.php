@@ -530,6 +530,11 @@ class Parsedown
 
     protected function blockFencedCodeComplete($Block)
     {
+        if ( ! isset($Block['complete']) and $Block['element']['element']['text'] !== '')
+        {
+            $Block['element']['element']['text'] = substr($Block['element']['element']['text'], 1);
+        }
+
         return $Block;
     }
 
