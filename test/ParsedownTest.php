@@ -58,6 +58,19 @@ class ParsedownTest extends TestCase
         $this->assertEquals($expectedMarkup, $actualMarkup);
     }
 
+    function testBlockWithoutElementOrMarkup()
+    {
+        $parsedown = new class extends Parsedown
+        {
+            protected function blockHeader($Line)
+            {
+                return array();
+            }
+        };
+
+        $this->assertSame("<p>before</p>\n<p>after</p>", $parsedown->text("before\n\n# ignored\n\nafter"));
+    }
+
     function testRawHtml()
     {
         $markdown = "```php\nfoobar\n```";

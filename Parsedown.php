@@ -324,7 +324,7 @@ class Parsedown
             {
                 $Component['element'] = array('rawHtml' => $Component['markup']);
             }
-            elseif (isset($Component['hidden']))
+            else
             {
                 $Component['element'] = array();
             }
